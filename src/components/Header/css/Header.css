@@ -3,7 +3,6 @@
   box-shadow: 0 -2px 8px 2px rgba(0, 0, 0, 0.2);
   position: fixed;
   z-index: 100;
-  max-width: 1440px;
   background-color: #fff;
 }
 

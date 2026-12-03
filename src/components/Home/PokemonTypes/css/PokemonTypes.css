@@ -39,7 +39,7 @@
 .list-wrapper .types-list button,
 .list-wrapper .types-list .button {
   border-radius: 6px;
-  width: 160px;
+  width: 100%;
   background-color: var(--btn-bg);
   text-transform: uppercase;
   font-weight: 600;
@@ -65,7 +65,7 @@
 
 @media screen and (min-width: 768px) {
   .list-wrapper {
-    max-width: 200px;
+    max-width: 300px;
   }
 
   .list-wrapper .types-list {
@@ -73,7 +73,7 @@
     height: 100%;
     max-height: calc(100vh - 92px);
     overflow-x: hidden;
-    max-width: 200px;
+    max-width: 300px;
     padding: 20px 10px 20px 15px;
     top: 92px;
   }

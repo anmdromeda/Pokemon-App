@@ -8,9 +8,11 @@ export const PokemonCard = ({ data, disableLink = false }) => {
   const pokemon = getPokemonProps(data);
 
   return (
-    <div className="w-full flex pokemon-card flex-col items-center">
-      <PokemonData pokemon={pokemon} disableLink={disableLink} />
-      <PokemonStats pokemon={pokemon} />
-    </div>
+    <article className="w-full flex pokemon-card">
+      <div className="pokemon-card-content">
+        <PokemonData pokemon={pokemon} disableLink={disableLink} />
+        <PokemonStats pokemon={pokemon} />
+      </div>
+    </article>
   );
 };

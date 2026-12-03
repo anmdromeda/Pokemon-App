@@ -6,7 +6,7 @@
 }
 
 .pokemon-info {
-  max-width: 960px;
+  max-width: 100%;
   animation-duration: 1.5s !important;
 }
 
@@ -115,7 +115,7 @@
   .pokemon-info .game-appareances-wrapper {
     grid-template-columns: repeat(3, 1fr);
     row-gap: 18px;
-    max-width: 1024px;
+    max-width: 100%;
   }
   .pokemon-info .game-appareances-wrapper.grid > h1:first-of-type {
     grid-column: span 3;
