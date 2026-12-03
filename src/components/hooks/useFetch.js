@@ -32,15 +32,13 @@ export const useFetch = () => {
     fetch(URL)
       .then((response) => response.json())
       .then((data) => {
-        if (isMounted.current) {
-          setstate({
-            data,
-            error: null,
-            loading: false,
-          });
-        } else {
-          console.log("useFetch is not working...");
-        }
+        if (!isMounted.current) return;
+
+        setstate({
+          data,
+          error: null,
+          loading: false,
+        });
       })
       .catch((error) => {
         // Sets error message

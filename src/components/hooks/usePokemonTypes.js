@@ -14,9 +14,7 @@ const getPokemonListByType = async (url) => {
 
 const getAllPokemonTypes = async (url) => {
   const data = await (await fetch(url)).json();
-  const requests = data.results
-    .map((type) => type.url)
-    .map(async (name) => await getPokemonListByType(name));
+  const requests = data.results.map((type) => type.url).map(async (name) => await getPokemonListByType(name));
   return Promise.all(requests);
 };
 
@@ -35,32 +33,29 @@ export const usePokemonTypes = (url = "") => {
   }, []);
 
   const makeRequest = useCallback(() => {
-    console.log("Fetching pokemon types...");
-    if (isMounted.current) {
-      // Reset the state 
-      setState({
-        response: null,
-        loading: true,
-        error: null,
-      });
-      getAllPokemonTypes(url)
-        .then((resp) => {
-          console.log("Fetch pokemon types completed!");
-          setState({
-            response: resp,
-            loading: false,
-            error: null,
-          });
-        })
-        .catch((error) => {
-          console.log("Failed to fetch pokemon types");
-          setState({
-            response: null,
-            loading: false,
-            error,
-          });
+    if (!isMounted.current) return;
+
+    // Reset the state
+    setState({
+      response: null,
+      loading: true,
+      error: null,
+    });
+    getAllPokemonTypes(url)
+      .then((resp) => {
+        setState({
+          response: resp,
+          loading: false,
+          error: null,
         });
-    }
+      })
+      .catch((error) => {
+        setState({
+          response: null,
+          loading: false,
+          error,
+        });
+      });
   }, [url]);
 
   return [

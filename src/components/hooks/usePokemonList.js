@@ -8,17 +8,12 @@ export const getPokemon = async (url, onError) => {
     onError && onError();
   }
   const info = await response.json();
-  const {
-    flavor_text_entries,
-    generation,
-    habitat,
-    genera,
-    capture_rate,
-  } = await (await fetch(info.species.url)).json();
+  const { flavor_text_entries, generation, habitat, genera, capture_rate } = await (
+    await fetch(info.species.url)
+  ).json();
   return {
     ...info,
-    description: flavor_text_entries.find((text) => text.language.name === "en")
-      ?.flavor_text,
+    description: flavor_text_entries.find((text) => text.language.name === "en")?.flavor_text,
     generation: generation.name,
     habitat: habitat?.name,
     genera: genera[7]?.genus,
@@ -46,32 +41,29 @@ export const usePokemonList = (pokemonList = []) => {
   }, []);
 
   const makeRequest = useCallback(() => {
-    if (isMounted.current) {
-      setState({
-        // Resets the state when is fetching again
-        response: null,
-        loading: true,
-        error: null,
-      });
-      console.log("Fetching pokemon list...");
-      getAllPokemon(pokemonList)
-        .then((resp) => {
-          console.log("Fetching pokemon list completed!");
-          setState({
-            response: resp,
-            loading: false,
-            error: null,
-          });
-        })
-        .catch((error) => {
-          console.log("Error on Fetching pokemon list");
-          setState({
-            response: null,
-            loading: false,
-            error,
-          });
+    if (!isMounted.current) return;
+
+    setState({
+      // Resets the state when is fetching again
+      response: null,
+      loading: true,
+      error: null,
+    });
+    getAllPokemon(pokemonList)
+      .then((resp) => {
+        setState({
+          response: resp,
+          loading: false,
+          error: null,
         });
-    }
+      })
+      .catch((error) => {
+        setState({
+          response: null,
+          loading: false,
+          error,
+        });
+      });
   }, [pokemonList]);
   return [
     {
